@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row row-cols-1 row-cols-md-8 g-4">
+    <div class="col">
+        <div class="card h-100">
+            {% if news.image %}
+            <img src="{{ news.image.url }}" class="card-img-top" alt="...">
+            {% else %}
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5OjcBCgoKDQwNGg8PGjclHyU3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3N//AABEIAIMA4QMBIgACEQEDEQH/xAAbAAEBAQADAQEAAAAAAAAAAAAABQMCBAYBB//EADgQAQABAgIFCAkDBQEAAAAAAAABAgMEBREVNJKxEhQhMVNygpEGQUJSVGNxweETI2EiM1Gh0TL/xAAWAQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAaEQEAAwEBAQAAAAAAAAAAAAAAASExEWEC/9oADAMBAAIRAxEAPwD9nAVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwvXaLNublyrRTHrc0n0gqmLdmn1TMzP+v+kD7VndqJ/ps1zH+ZmIfNeUfD1b0M8ty6xiMLF27y+VMz1TodrU+E+ZvNUlsdeUfD1b0GvKPh6t6G2p8J8zeNT4T5m8UWx15R8PVvQa8o+Hq3obanwnzN41PhPmbxRbHXlHw9W9Bryj4erehtqfCfM3jU+E+ZvFFsdeUfD1b0GvKPh6t6G2p8J8zeNT4T5m8UWYbNrN+5FFVM25nq5U9EqDzOZYejDYqbdvTyeTE9MvRYeqa8Pbqq6ZmiJnySYVoAgAAAAAAAAAAAAAAJHpB1WPF9ldI9IOqx4vsvzo7OS7BR9Z4ulmeY3JvVWbFU0U0zomqOuZd3Jdgo+s8UPGW6rWKu0VdfKmfrCxqOVrG4m1Vyqb1c/xVOmJeiweIjFYem7EaNPRMf4l5V6HJbdVGCiaujl1TVH0X6Id8BhQTM0zH9GJs2J/c9qr3fyyyvMtOixiKv4prnhK8FgBB5/O9u8ELeE2Wz3I4Imd7d4IW8JstnuRwanEagMqAAAAAAAAAAAAAAJHpB1WPF9ldI9IOqx4vsvzo7OS7BR9Z4tsVg7OKiP1af6o6qo64Y5LsFH1ni7xOifayjDW6oqqmuvR6qp6FCI0RojqT8zzCMNE2rUxN6fX7v5MszCMTTFq7Oi9EbxeigmZpmP6OmzYn9z2qo9n8maZj+jps2J/c9qr3fyhLEIdYDYs5VmXVYxFX8U1zwlXePXclxdy9TVaudPIiJir+GJgdLO9u8ELeE2Wz3I4Imd7d4IW8JstnuRwJwagMqAAAAAAAAAAAAAAJHpB1WPF9ldI9IOqx4vsvzo7OS7BR9Z4uOZ5hGHibVqdN6eufd/LlkuwUd6eKBe6b1zT708ViOyjjMzVMzM6ZnpmZImaZiaZmJjqmHwbDrAAAAVfR/8AvXu7HFKVfR/+9e7scUnBlne3eCFvCbLZ7kcETO9u8ELeE2Wz3I4Mzg1AZUAAAAAAAAAAAAAASPSDqseL7K7q5jhOd2OTExFdM6aZlY0Z5LsFGj1VTxcqsrwlVUzNqdMzp/8AUo04HG0TMRar8M9D5zTHdld8156izqrCdlO9JqrCdlO9KNzTHdld8zmmO7K75nPRZ1VhOynek1VhOynelG5pjuyu+ZzTHdld8znos6qwnZTvSaqwnZTvSjc0x3ZXfM5pjuyu+Zz0WdVYTsp3pbYbB2cNVVNmiaZqjRPTMoHNMd2V3zOaY7srvmc9G2d7dPchbwuy2e5HBDw2WYi9cj9amaKPamqel6CIimIiI0RHRBKvoDIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//9k=">
+            {% endif %}
+            <div class="card-body">
+                <a href="{% url 'news_detail' news.id %}">
+                    <h5 class="card-title">{{ news.name }}</h5>
+                </a>
+                <p class="card-text">{{ news.text|linebreaks }}</p>
+            </div>
+
+            <div class="card-body d-flex justify-content-between">
+                <div>
+                    <a href="{% url 'update_news' news.id %}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                             class="bi bi-pencil-square" viewBox="0 0 16 16">
+                            <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                            <path fill-rule="evenodd"
+                                  d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                        </svg>
+                        Update</a>
+                </div>
+                <div>
+                    <a href="{% url 'delete_news' news.id %}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                             class="bi bi-trash3" viewBox="0 0 16 16">
+                            <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+                        </svg>
+                        Delete</a>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <small class="text-muted">{{ news.updated }} </small>
+            </div>
+
+            <div class="card-body">
+                <form>
+                    {% csrf_token %}
+                    {{ form.as_p }}
+
+                    <button class="btn btn-primary">Send comment</button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock content %}

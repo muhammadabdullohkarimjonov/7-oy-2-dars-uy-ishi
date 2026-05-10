@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<p><b>{{ news.name }}</b> siz ushbu yangilikni o`chirmoqchimisz?</p>
+<form method="post">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-danger">Xa</button>
+</form>
+<a href="{% url 'news_detail' news.id %}" class="btn btn-success">Ortga</a>
+{% endblock main %}
